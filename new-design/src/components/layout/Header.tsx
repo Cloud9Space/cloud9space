@@ -6,7 +6,10 @@ import { capabilities, industries } from "@/content/site";
 import { getLenis } from "@/lib/smoothScroll";
 import logo from "@/assets/logo-mark.png";
 
-type MenuKey = "capabilities" | "industries";
+type MenuKey = "capabilities" | "industries" | "products";
+
+const querydianUrl = "https://querydian.com/";
+const querydianSubtitle = "AI analytics for consultants and data teams. Ask in plain English and map answers you can trust.";
 
 const simpleLinks = [
   // { label: "Client Success", to: "/work" }, // Client Success hidden for now
@@ -30,7 +33,11 @@ export const Header = () => {
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<number>();
-  const triggers = useRef<Record<MenuKey, HTMLButtonElement | null>>({ capabilities: null, industries: null });
+  const triggers = useRef<Record<MenuKey, HTMLButtonElement | null>>({
+    capabilities: null,
+    industries: null,
+    products: null,
+  });
   const location = useLocation();
   const panelId = useId();
 
@@ -81,7 +88,7 @@ export const Header = () => {
   };
 
   const navItem =
-    "relative px-3 py-2 text-[0.9rem] font-medium text-white/80 hover:text-white transition-colors rounded-md";
+    "relative whitespace-nowrap px-2 py-2 xl:px-3 text-[0.9rem] font-medium text-white/80 hover:text-white transition-colors rounded-md";
 
   return (
     <header
@@ -96,7 +103,7 @@ export const Header = () => {
       )}
       onMouseLeave={scheduleClose}
     >
-      <div className="container flex h-[72px] items-center justify-between gap-6">
+      <div className="container flex h-[72px] items-center justify-between gap-6 lg:gap-3 xl:gap-6">
         <Brand light />
 
         <nav
@@ -107,6 +114,7 @@ export const Header = () => {
             [
               ["capabilities", "What We Do"],
               ["industries", "Industries"],
+              ["products", "Our Products"],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -234,6 +242,30 @@ export const Header = () => {
         </div>
       </div>
 
+      <div
+        id={`${panelId}-products`}
+        hidden={open !== "products"}
+        onMouseEnter={() => show("products")}
+        className={cn("tone-ink hidden border-t border-white/10 bg-transparent", open === "products" && "lg:block")}
+      >
+        <div className="container py-10">
+          <p className="eyebrow mb-5">What we have built</p>
+          <ul className="grid grid-cols-3 gap-x-8 gap-y-1">
+            <li>
+              <a
+                href={querydianUrl}
+                className="group block rounded-md p-3 -mx-3 hover:bg-white/10 transition-colors"
+              >
+                <span className="block font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
+                  Querydian
+                </span>
+                <span className="block text-sm text-muted-foreground mt-0.5">{querydianSubtitle}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
       {/* Mobile navigation */}
       <div
         id={`${panelId}-mobile`}
@@ -256,6 +288,12 @@ export const Header = () => {
                 {i.name}
               </Link>
             ))}
+          </MobileGroup>
+          <MobileGroup title="Our Products">
+            <a href={querydianUrl} className="block py-2.5 text-foreground">
+              Querydian
+              <span className="block text-sm text-muted-foreground mt-0.5">{querydianSubtitle}</span>
+            </a>
           </MobileGroup>
           {simpleLinks.map((l) => (
             <Link
