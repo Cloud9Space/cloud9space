@@ -8,8 +8,20 @@ import logo from "@/assets/logo-mark.png";
 
 type MenuKey = "capabilities" | "industries" | "products";
 
-const querydianUrl = "https://querydian.com/";
-const querydianSubtitle = "AI analytics for consultants and data teams. Ask in plain English and map answers you can trust.";
+const products = [
+  {
+    name: "Querydian",
+    url: "https://querydian.com/",
+    subtitle: "AI analytics for consultants and data teams. Ask in plain English and map answers you can trust.",
+  },
+  {
+    name: "Orbit",
+    url: "https://orbit.cloud9space.com/",
+    subtitle: "Manage attendance, track time and assign projects in one workforce management platform.",
+  },
+];
+
+const menuNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 const simpleLinks = [
   // { label: "Client Success", to: "/work" }, // Client Success hidden for now
@@ -211,16 +223,16 @@ export const Header = () => {
           <div className="col-span-12">
             <p className="eyebrow mb-5">Where we have delivered</p>
             <ul className="grid grid-cols-3 gap-x-8 gap-y-1">
-              {industries.map((i) => (
+              {industries.map((i, index) => (
                 <li key={i.id}>
-                  <Link
-                    to={`/industries#${i.id}`}
-                    className="group block rounded-md p-3 -mx-3 hover:bg-white/10 transition-colors"
-                  >
-                    <span className="block font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {i.name}
+                  <Link to={`/industries#${i.id}`} className="group flex gap-4 rounded-md p-3 -mx-3 hover:bg-white/10 transition-colors">
+                    <span className="t-meta pt-1 text-accent">{menuNumber(index)}</span>
+                    <span>
+                      <span className="block font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
+                        {i.name}
+                      </span>
+                      <span className="block text-sm text-muted-foreground mt-0.5">{i.summary}</span>
                     </span>
-                    <span className="block text-sm text-muted-foreground mt-0.5">{i.summary}</span>
                   </Link>
                 </li>
               ))}
@@ -251,17 +263,19 @@ export const Header = () => {
         <div className="container py-10">
           <p className="eyebrow mb-5">What we have built</p>
           <ul className="grid grid-cols-3 gap-x-8 gap-y-1">
-            <li>
-              <a
-                href={querydianUrl}
-                className="group block rounded-md p-3 -mx-3 hover:bg-white/10 transition-colors"
-              >
-                <span className="block font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
-                  Querydian
-                </span>
-                <span className="block text-sm text-muted-foreground mt-0.5">{querydianSubtitle}</span>
-              </a>
-            </li>
+            {products.map((product, index) => (
+              <li key={product.url}>
+                <a href={product.url} className="group flex gap-4 rounded-md p-3 -mx-3 hover:bg-white/10 transition-colors">
+                  <span className="t-meta pt-1 text-accent">{menuNumber(index)}</span>
+                  <span>
+                    <span className="block font-heading font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {product.name}
+                    </span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">{product.subtitle}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
@@ -283,17 +297,23 @@ export const Header = () => {
             ))}
           </MobileGroup>
           <MobileGroup title="Industries">
-            {industries.map((i) => (
-              <Link key={i.id} to={`/industries#${i.id}`} className="block py-2.5 text-foreground">
-                {i.name}
+            {industries.map((i, index) => (
+              <Link key={i.id} to={`/industries#${i.id}`} className="flex items-baseline gap-3 py-2.5">
+                <span className="t-meta text-accent">{menuNumber(index)}</span>
+                <span className="text-foreground">{i.name}</span>
               </Link>
             ))}
           </MobileGroup>
           <MobileGroup title="Our Products">
-            <a href={querydianUrl} className="block py-2.5 text-foreground">
-              Querydian
-              <span className="block text-sm text-muted-foreground mt-0.5">{querydianSubtitle}</span>
-            </a>
+            {products.map((product, index) => (
+              <a key={product.url} href={product.url} className="flex items-baseline gap-3 py-2.5 text-foreground">
+                <span className="t-meta text-accent">{menuNumber(index)}</span>
+                <span>
+                  {product.name}
+                  <span className="block text-sm text-muted-foreground mt-0.5">{product.subtitle}</span>
+                </span>
+              </a>
+            ))}
           </MobileGroup>
           {simpleLinks.map((l) => (
             <Link
